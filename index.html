@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Suomalaisten NHL-pelaajien maalit ja syötöt viimeisiltä pelipäiviltä.">
+  <title>Leijonat NHL:ssä — tehopisteet</title>
+  <link rel="preconnect" href="https://api-web.nhle.com">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Leijonat NHL:ssä etusivu">
+      <span class="brand-mark" aria-hidden="true">FI</span>
+      <span>JÄÄKIEKKO<span class="brand-light"> / NHL</span></span>
+    </a>
+    <span class="live-label"><i></i> NHL-TEHOPISTEET</span>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="flag" aria-hidden="true">🇫🇮</span> SUOMALAISET NHL:SSÄ</p>
+        <h1>Leijonat<br><span>pisteillä.</span></h1>
+        <p class="intro">Suomalaisten pelaajien maalit ja syötöt NHL:n viimeisiltä pelipäiviltä — yhdessä näkymässä.</p>
+        <p class="updated" id="updated">Haetaan tuoreimpia ottelutietoja…</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="rink-ring ring-one"></div><div class="rink-ring ring-two"></div>
+        <div class="hero-number">15</div><div class="hero-caption">VIIMEISTÄ<br>PELIPÄIVÄÄ</div>
+        <span class="spark spark-a">✳</span><span class="spark spark-b">✳</span>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Yhteenveto">
+      <article class="stat-card"><span class="stat-label">TEHOPELAAJIA</span><strong id="players-count">—</strong><span class="stat-note">suomalaista pisteillä</span></article>
+      <article class="stat-card"><span class="stat-label">MAALEJA</span><strong id="goals-count">—</strong><span class="stat-note">yhteensä</span></article>
+      <article class="stat-card"><span class="stat-label">SYÖTTÖJÄ</span><strong id="assists-count">—</strong><span class="stat-note">yhteensä</span></article>
+      <article class="stat-card stat-highlight"><span class="stat-label">TEHOPISTEITÄ</span><strong id="points-count">—</strong><span class="stat-note">viimeisiltä 15 pelipäivältä</span></article>
+    </section>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">TILANNEKATSAUS</p><h2 id="results-title">Pistepörssi</h2></div>
+        <span class="range-pill" id="range-label">Viimeiset 15 pelipäivää</span>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Hae pelaajaa…" autocomplete="off" aria-label="Hae pelaajaa"></label>
+        <label class="select-wrap"><span class="sr-only">Rajaa joukkueella</span><select id="team-filter"><option value="all">Kaikki joukkueet</option></select></label>
+        <button id="refresh" class="refresh-button" type="button"><span aria-hidden="true">↻</span> Päivitä</button>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite">Yhdistetään NHL:n ottelutietoihin…</div>
+      <div class="table-shell" id="table-shell" hidden>
+        <table>
+          <thead><tr><th class="rank-col">#</th><th class="player-col">PELAAJA</th><th>JOUKKUE</th><th>OTT.</th><th>MAALIT</th><th>SYÖTÖT</th><th class="points-col">P</th></tr></thead>
+          <tbody id="players-table"></tbody>
+        </table>
+      </div>
+      <div id="empty-state" class="empty-state" hidden><span class="empty-icon">🏒</span><h3>Ei pisteitä tällä kertaa</h3><p>Valituilla pelipäivillä ei löytynyt suomalaispelaajien tehopisteitä. Kokeile päivittää hetken päästä.</p></div>
+      <p class="source-note">Ottelu- ja pelaajatilastot: NHL.comin avoin tilastorajapinta. Pelipäivä tarkoittaa päivää, jolloin vähintään yksi NHL-ottelu on pelattu.</p>
+    </section>
+    <footer><span>TEHTY JÄÄKIEKON YSTÄVILLE</span><span>DATA <b>·</b> NHL</span></footer>
+  </main>
+</body>
+</html>
