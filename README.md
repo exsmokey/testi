@@ -1,15 +1,30 @@
-# Leijonat NHL:ssä
+# Suomen NHL-pisteet
 
-Suomenkielinen, responsiivinen sivu suomalaisten NHL-pelaajien tehopisteiden seuraamiseen viimeisiltä 15 pelipäivältä. Ottelupäivä lasketaan päiväksi, jolloin vähintään yksi NHL-ottelu on pelattu.
+Responsiivinen sivu, joka hakee suomalaisten NHL-pelaajien tehopisteet viimeisiltä 15 pelipäivältä NHL:n Web API -rajapinnasta.
 
-## Käyttö
+## Julkaisu
 
-Avaa `index.html` selaimessa tai julkaise tiedostot staattisena sivuna (esimerkiksi GitHub Pagesissa). Sivu hakee tulokset suoraan NHL:n avoimesta rajapinnasta (`api-web.nhle.com`), joten verkkoyhteys tarvitaan. Käyttäjä voi hakea pelaajia, rajata joukkueen mukaan ja päivittää tiedot.
+Käytä GitHub Pages -julkaisua repositoryn asetuksista:
 
-Sivu tarkistaa ottelupäiviä taaksepäin enintään 90 päivää, hakee kyseisten otteluiden boxscoret ja tunnistaa suomalaiset aktiivisten joukkuekokoonpanojen syntymämaan avulla. Tulos tallennetaan istuntokohtaiseen välimuistiin viideksi minuutiksi.
+1. Mene **Settings → Pages**.
+2. Valitse **Deploy from a branch**.
+3. Valitse `main` / `(root)`.
+4. Avaa sivuston GitHub Pages -osoite.
 
-## Tiedostot
+## Paikallinen testaus
 
-- `index.html` — sivun rakenne
-- `styles.css` — ulkoasu ja mobiilinäkymä
-- `app.js` — NHL-tietojen haku ja pistepörssin muodostus
+```bash
+python3 -m http.server 8080
+```
+
+Avaa selaimella `http://localhost:8080`.
+
+## Testaa rajapinta
+
+```bash
+curl -I https://api-web.nhle.com/v1/score/2026-12-08
+```
+
+Sivu tallentaa tulokset istuntomuistiin 10 minuutiksi. Päivitä-painike ohittaa välimuistin.
+
+Tiedot haetaan suoraan NHL:n avoimesta rajapinnasta. Suomea tunnistetaan pelaajien `birthCountry === FIN` -tiedon perusteella.
